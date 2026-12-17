@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anu Aleshinloye — Networking & Cybersecurity</title>
+<meta name="description" content="Networking Engineering and Cybersecurity student at Mohawk College. Network lab, DHCP, ACLs, device hardening and port security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef2f4; --ink:#14212b; --muted:#4d5d69; --line:#c9d4da;
+  --cable:#1f5fbf; --console:#8ec5e6; --deny:#b8362a; --card:#ffffff;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+a{color:var(--cable)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cable);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(238,242,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.kicker{color:var(--muted);font-weight:500;margin:0 0 12px}
+h1{font:700 clamp(2.6rem,6vw,4.4rem)/1.02 var(--display);margin:0 0 18px;letter-spacing:-.02em}
+.lead{font-size:1.2rem;max-width:34ch;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:0;list-style:none;font-weight:600}
+.facts span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;margin-right:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.topo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.topo svg{width:100%;height:auto;display:block}
+.topo p{margin:8px 4px 0;font-size:.85rem;color:var(--muted)}
+.cable{stroke:var(--cable);stroke-width:2.5;fill:none}
+.cable.dash{stroke-dasharray:6 6}
+.pulse{stroke:var(--console);stroke-width:2.5;fill:none;stroke-dasharray:4 14;animation:flow 2.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:700 2rem/1.1 var(--display);margin:0 0 28px;letter-spacing:-.01em}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.focus h3{font:700 1.2rem var(--display);margin:0 0 8px}
+.focus p{margin:0;color:var(--muted)}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;margin-bottom:28px}
+.proj h3{font:700 1.5rem var(--display);margin:0 0 4px}
+.tools{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cols h4{font:700 1rem var(--display);margin:0 0 8px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:8px}
+.cols .deny{color:var(--deny);font-weight:600}
+.shots{display:grid;grid-template-columns:1fr;gap:26px;margin-top:26px}
+figure{margin:0}
+figure .ph{aspect-ratio:16/10;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:10px;background:var(--paper)}
+figure img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;font-style:italic}
+.fix{border-left:3px solid var(--cable);padding-left:16px;margin:0 0 14px}
+.fix b{display:block}
+.job{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.when{color:var(--muted);font-weight:500}
+.job h3{font:700 1.2rem var(--display);margin:0}
+.org{color:var(--muted);margin:0 0 8px}
+.job ul{margin:0;padding-left:20px}
+.contact{background:var(--ink);color:#fff;border-top:0}
+.contact h2{color:#fff}
+.contact a{color:var(--console);display:block;margin-bottom:8px}
+footer{background:var(--ink);color:#9fb1bd;padding:22px 0;font-size:.9rem}
+@media(max-width:820px){
+  .hero .wrap,.cols,.focus,.job{grid-template-columns:1fr}
+  .nav ul{gap:14px}.nav ul li:last-child{display:none}
+  .hero{padding-top:44px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Anu Aleshinloye</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#focus">Focus</a></li><li><a href="#work">Projects</a></li>
+    <li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Networking Engineering and Cybersecurity, Mohawk College</p>
+    <h1>Anu Aleshinloye</h1>
+    <p class="lead">I build, break and secure small networks, and I'm looking for part-time work in IT support and networking.</p>
+    <ul class="facts">
+      <li>Hamilton, Ontario<span>Based in</span></li>
+      <li>2027–2028<span>Graduating</span></li>
+      <li>Evenings and weekends<span>Available</span></li>
+    </ul>
+    <a class="btn" href="#work">See my network lab</a><a class="btn alt" href="#contact">Get in touch</a>
+  </div>
+  <div class="topo" role="img" aria-label="Diagram of my lab: one router, two switches and four PCs on two subnets">
+    <svg viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Instrument Sans, Arial, sans-serif" font-size="12">
+      <path class="cable" d="M210 62 L100 135"/><path class="cable" d="M210 62 L320 135"/>
+      <path class="pulse" d="M210 62 L100 135"/><path class="pulse" d="M210 62 L320 135"/>
+      <path class="cable" d="M100 160 L55 240"/><path class="cable" d="M100 160 L145 240"/>
+      <path class="cable" d="M320 160 L275 240"/><path class="cable" d="M320 160 L365 240"/>
+      <rect x="165" y="25" width="90" height="38" rx="6" fill="#14212b"/><text x="210" y="49" fill="#fff" text-anchor="middle" font-weight="600">Router 2911</text>
+      <rect x="62" y="135" width="76" height="26" rx="5" fill="#1f5fbf"/><text x="100" y="152" fill="#fff" text-anchor="middle">Switch0</text>
+      <rect x="282" y="135" width="76" height="26" rx="5" fill="#1f5fbf"/><text x="320" y="152" fill="#fff" text-anchor="middle">Switch1</text>
+      <g fill="#fff" stroke="#14212b" stroke-width="1.5">
+        <rect x="35" y="240" width="40" height="28" rx="4"/><rect x="125" y="240" width="40" height="28" rx="4"/>
+        <rect x="255" y="240" width="40" height="28" rx="4"/><rect x="345" y="240" width="40" height="28" rx="4"/>
+      </g>
+      <g text-anchor="middle" fill="#14212b"><text x="55" y="286">PC0</text><text x="145" y="286">PC1</text><text x="275" y="286">PC2</text><text x="365" y="286">PC3</text></g>
+      <text x="100" y="312" text-anchor="middle" fill="#4d5d69">Staff 192.168.10.0/24</text>
+      <text x="320" y="312" text-anchor="middle" fill="#4d5d69">IT 192.168.20.0/24</text>
+      <text x="210" y="110" text-anchor="middle" fill="#b8362a" font-weight="600">ACL between LANs</text>
+    </svg>
+    <p>My Packet Tracer lab: two subnets, one router.</p>
+  </div>
+</div></div>
+
+<section id="focus"><div class="wrap">
+  <h2>What I work on</h2>
+  <div class="focus">
+    <div><h3>Networking</h3><p>IP addressing, DHCP, routing between subnets and Cisco IOS configuration, tested with ping and device show commands.</p></div>
+    <div><h3>Security</h3><p>Access control lists, device hardening and switch port security, each tested against traffic it should block.</p></div>
+    <div><h3>IT support</h3><p>Building and repairing computers, tracking down hardware faults and working through a problem step by step.</p></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Selected projects</h2>
+  <article class="proj">
+    <h3>Secure two-subnet network lab</h3>
+    <p class="tools">Cisco Packet Tracer · Cisco IOS · DHCP · ACLs · port security</p>
+    <div class="cols">
+      <div>
+        <h4>What and how</h4>
+        <ul>
+          <li>Designed a small company network with one Cisco 2911 router, two 2960 switches and four PCs, split into a Staff LAN and an IT LAN.</li>
+          <li>Set up DHCP on the router with a separate pool per subnet and reserved address ranges.</li>
+          <li>Wrote an extended ACL so Staff can answer IT but can't start connections to it.</li>
+          <li>Hardened the router with a hashed enable secret, line passwords, password encryption and a login banner.</li>
+          <li>Enabled sticky-MAC port security on the PC-facing switch ports.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li>All four PCs received leases from the two pools, and cross-subnet pings returned with TTL 127, which confirms the traffic crossed the router.</li>
+          <li class="deny">ACL deny rule logged 4 matches from blocked Staff pings, while IT-to-Staff pings were allowed (7 matches on the reply rule).</li>
+          <li>Plugged in an unauthorized PC and the switch shut the port down (<code>err-disabled</code>, violation count 1). I restored it afterwards.</li>
+        </ul>
+      </div>
+    </div>
+    <h4 style="margin:26px 0 10px;font:700 1rem var(--display)">Problems I fixed</h4>
+    <div class="fix"><b>Router stuck in setup mode</b>It had no configuration, so my interface commands were being typed into the setup dialog. I aborted it, re-entered the config in the right mode and the pings worked.</div>
+    <div class="fix"><b>Port security on the wrong port</b>My first guess put it on the router uplink. I confirmed the real ports with <code>show cdp neighbors</code> and the MAC table, removed it and re-applied it.</div>
+    <div class="shots">
+      <figure><img src="img/topology.png" alt="Packet Tracer topology: one router, two switches and four PCs on two subnets" loading="lazy"><figcaption>Lab topology: Staff LAN on the left, IT LAN on the right</figcaption></figure>
+      <figure><img src="img/acl-test.png" alt="PC0 ping to the IT LAN is unreachable, and the router shows ACL match counters" loading="lazy"><figcaption>ACL test: the blocked ping from PC0 (left) and the router's rule counters (right)</figcaption></figure>
+      <figure><img src="img/port-security.png" alt="A red link to the unauthorized PC and the switch showing Secure-shutdown with err-disabled on Fa0/2" loading="lazy"><figcaption>Port security: the unauthorized PC's link goes red and Fa0/2 is err-disabled</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience and education</h2>
+  <div class="job">
+    <div class="when">2025 – 2027/2028</div>
+    <div><h3>Networking Engineering and Cybersecurity</h3><p class="org">Mohawk College · Hamilton, ON</p>
+      <ul><li>Coursework in networking, computer systems, programming and cybersecurity.</li><li>Practice in Python, SQL and hands-on lab work.</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="when">2024</div>
+    <div><h3>Computer Building Intern</h3><p class="org">[Add company name] · Ontario</p>
+      <ul><li>Built and assembled desktop computers and set up equipment.</li><li>Diagnosed and troubleshot hardware issues.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Looking for part-time IT support and networking work</h2>
+  <a href="mailto:your-email@example.com">your-email@example.com</a>
+  <a href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a>
+</div></section>
+</main>
+<footer><div class="wrap">Anu Aleshinloye · Networking Engineering and Cybersecurity · Mohawk College</div></footer>
+</body>
+</html>
